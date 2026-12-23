@@ -1,6 +1,6 @@
 {
   "username": "blainekyle",
-  "updatedAt": "2026-11-04T06:20:29.613Z",
+  "updatedAt": "2026-12-23T13:46:23.999Z",
   "pinned": [
     {
       "author": "blainekyle",
@@ -14,16 +14,6 @@
     },
     {
       "author": "blainekyle",
-      "name": "starlight",
-      "description": "Simple Streaming Interface for streaming movies shared on Archive.org.",
-      "language": "HTML",
-      "languageColor": "",
-      "hasPages": true,
-      "homepage": "https://blainekyle.github.io/starlight/",
-      "repoUrl": "https://github.com/blainekyle/starlight"
-    },
-    {
-      "author": "blainekyle",
       "name": "minK",
       "description": "offline code editor with live web preview.",
       "language": "C#",
@@ -31,16 +21,6 @@
       "hasPages": false,
       "homepage": "",
       "repoUrl": "https://github.com/blainekyle/minK"
-    },
-    {
-      "author": "blainekyle",
-      "name": "0app",
-      "description": "Zero-bloat, config-driven web & local-HTML app container for Windows, Android & Android TV.",
-      "language": "Kotlin",
-      "languageColor": "",
-      "hasPages": false,
-      "homepage": "",
-      "repoUrl": "https://github.com/blainekyle/0app"
     },
     {
       "author": "blainekyle",
@@ -61,6 +41,26 @@
       "hasPages": false,
       "homepage": "",
       "repoUrl": "https://github.com/blainekyle/Snowcow"
+    },
+    {
+      "author": "blainekyle",
+      "name": "kWiz",
+      "description": "Fast Windows disk space analyzer, 4-stage duplicate finder, and storage snapshot diff tool powered by direct NTFS $MFT scanning.",
+      "language": "C#",
+      "languageColor": "",
+      "hasPages": false,
+      "homepage": "",
+      "repoUrl": "https://github.com/blainekyle/kWiz"
+    },
+    {
+      "author": "blainekyle",
+      "name": "xKdash",
+      "description": "Standalone 720p custom dashboard for the Original Xbox built with nxdk and pbkit (NV2A)",
+      "language": "C++",
+      "languageColor": "",
+      "hasPages": false,
+      "homepage": "https://github.com/blainekyle/xKdash",
+      "repoUrl": "https://github.com/blainekyle/xKdash"
     }
   ]
 }

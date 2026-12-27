@@ -1,4 +1,4 @@
-name: Sync Pinned GitHub Repositories
+name: Sync GitHub Repository Catalog
 
 on:
   schedule:
@@ -9,13 +9,13 @@ permissions:
   contents: write
 
 jobs:
-  sync-pinned:
+  sync-catalog:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Fetch live pinned repositories from github.com/blainekyle
+      - name: Fetch live pinned order and all public repositories from github.com/blainekyle
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -25,26 +25,24 @@ jobs:
           const USER = 'blainekyle';
 
           async function main() {
-            const profileRes = await fetch(`https://github.com/${USER}`, {
-              headers: { 'User-Agent': 'blainekyle-homepage-sync' }
-            });
-            if (!profileRes.ok) throw new Error(`Profile HTTP ${profileRes.status}`);
-            const html = await profileRes.text();
-
-            // Extract pinned repo cards in exact profile order
-            const itemBlocks = html.split(/pinned-item-list-item\b/i).slice(1);
-            const names = [];
-            for (const block of itemBlocks) {
-              const m = block.match(/class="[^"]*\brepo\b[^"]*"[^>]*>([\s\S]*?)<\/span>/i);
-              if (m) {
-                const name = m[1].replace(/<[^>]+>/g, '').trim();
-                if (name && !names.includes(name)) names.push(name);
+            let pinnedNames = [];
+            try {
+              const profileRes = await fetch(`https://github.com/${USER}`, {
+                headers: { 'User-Agent': 'blainekyle-homepage-sync' }
+              });
+              if (profileRes.ok) {
+                const html = await profileRes.text();
+                const itemBlocks = html.split(/pinned-item-list-item\b/i).slice(1);
+                for (const block of itemBlocks) {
+                  const m = block.match(/class="[^"]*\brepo\b[^"]*"[^>]*>([\s\S]*?)<\/span>/i);
+                  if (m) {
+                    const name = m[1].replace(/<[^>]+>/g, '').trim();
+                    if (name && !pinnedNames.includes(name)) pinnedNames.push(name);
+                  }
+                }
               }
-            }
-
-            if (names.length === 0) {
-              console.log('No pinned items parsed; skipping snapshot overwrite.');
-              return;
+            } catch (err) {
+              console.warn('Pinned HTML fetch warning:', err.message);
             }
 
             const apiHeaders = {
@@ -55,46 +53,120 @@ jobs:
               apiHeaders['Authorization'] = `Bearer ${process.env.GH_TOKEN}`;
             }
 
-            const reposRes = await fetch(`https://api.github.com/users/${USER}/repos?per_page=100`, {
+            const reposRes = await fetch(`https://api.github.com/users/${USER}/repos?per_page=100&sort=updated`, {
               headers: apiHeaders
             });
-            const allRepos = reposRes.ok ? await reposRes.json() : [];
-            const repoMap = new Map(allRepos.map((r) => [r.name.toLowerCase(), r]));
-
-            const pinned = names.map((name) => {
-              const meta = repoMap.get(name.toLowerCase()) || {};
-              const hasPages = Boolean(meta.has_pages);
-              const homepage = meta.homepage || (hasPages ? `https://${USER}.github.io/${meta.name || name}/` : '');
-              return {
-                author: USER,
-                name: meta.name || name,
-                description: meta.description || '',
-                language: meta.language || '',
-                languageColor: '',
-                hasPages,
-                homepage,
-                repoUrl: meta.html_url || `https://github.com/${USER}/${name}`
-              };
-            });
-
-            const outPath = 'assets/pinned.json';
-            let prev = null;
-            if (fs.existsSync(outPath)) {
-              try { prev = JSON.parse(fs.readFileSync(outPath, 'utf8')); } catch {}
-            }
-
-            if (prev && JSON.stringify(prev.pinned) === JSON.stringify(pinned)) {
-              console.log('Pinned snapshot unchanged.');
+            if (!reposRes.ok) throw new Error(`Repos API HTTP ${reposRes.status}`);
+            const allRepos = await reposRes.json();
+            if (!Array.isArray(allRepos) || allRepos.length === 0) {
+              console.log('No repositories returned; skipping snapshot overwrite.');
               return;
             }
 
-            const payload = {
+            const repoMap = new Map(allRepos.map((r) => [r.name.toLowerCase(), r]));
+
+            // 1. Update legacy assets/pinned.json if pinned names were resolved
+            if (pinnedNames.length > 0) {
+              const pinned = pinnedNames.map((name) => {
+                const meta = repoMap.get(name.toLowerCase()) || {};
+                const hasPages = Boolean(meta.has_pages);
+                const homepage = meta.homepage || (hasPages ? `https://${USER}.github.io/${meta.name || name}/` : '');
+                return {
+                  author: USER,
+                  name: meta.name || name,
+                  description: meta.description || '',
+                  language: meta.language || '',
+                  languageColor: '',
+                  hasPages,
+                  homepage,
+                  repoUrl: meta.html_url || `https://github.com/${USER}/${name}`
+                };
+              });
+
+              const pinnedPath = 'assets/pinned.json';
+              let prevPinned = null;
+              if (fs.existsSync(pinnedPath)) {
+                try { prevPinned = JSON.parse(fs.readFileSync(pinnedPath, 'utf8')); } catch {}
+              }
+              if (!prevPinned || JSON.stringify(prevPinned.pinned) !== JSON.stringify(pinned)) {
+                fs.writeFileSync(pinnedPath, JSON.stringify({
+                  username: USER,
+                  updatedAt: new Date().toISOString(),
+                  pinned
+                }, null, 2) + '\n', 'utf8');
+                console.log(`Updated ${pinnedPath} (${pinned.length} pinned repos).`);
+              }
+            } else if (fs.existsSync('assets/pinned.json')) {
+              try {
+                const existing = JSON.parse(fs.readFileSync('assets/pinned.json', 'utf8'));
+                if (existing && Array.isArray(existing.pinned)) {
+                  pinnedNames = existing.pinned.map((p) => p.name).filter(Boolean);
+                }
+              } catch {}
+            }
+
+            // 2. Update full catalog snapshot assets/catalog.json
+            const catalogRepos = allRepos
+              .filter((r) => !r.fork)
+              .map((r) => {
+                const hasPages = Boolean(r.has_pages);
+                const rawHp = (r.homepage && r.homepage.trim()) || (hasPages ? `https://${USER}.github.io/${r.name}/` : '');
+                const homepage = rawHp === r.html_url ? '' : rawHp;
+                return {
+                  owner: (r.owner && r.owner.login) || USER,
+                  name: r.name,
+                  description: r.description || '',
+                  language: r.language || '',
+                  defaultBranch: r.default_branch || 'main',
+                  hasPages,
+                  homepage,
+                  repoUrl: r.html_url || `https://github.com/${USER}/${r.name}`,
+                  stars: Number(r.stargazers_count || 0),
+                  archived: Boolean(r.archived),
+                  pushedAt: r.pushed_at || '',
+                  updatedAt: r.updated_at || ''
+                };
+              });
+
+            const catalogPath = 'assets/catalog.json';
+            let prevCatalog = null;
+            if (fs.existsSync(catalogPath)) {
+              try { prevCatalog = JSON.parse(fs.readFileSync(catalogPath, 'utf8')); } catch {}
+            }
+
+            const prevComparable = prevCatalog ? JSON.stringify({ pinnedOrder: prevCatalog.pinnedOrder, repos: prevCatalog.repos }) : '';
+            const nextComparable = JSON.stringify({ pinnedOrder: pinnedNames, repos: catalogRepos });
+
+            // 3. Sync profile README snapshot assets/profile-readme.md
+            try {
+              const profMdRes = await fetch(`https://raw.githubusercontent.com/${USER}/${USER}/main/README.md`, {
+                headers: { 'User-Agent': 'blainekyle-homepage-sync' }
+              });
+              if (profMdRes.ok) {
+                const profMd = await profMdRes.text();
+                const profPath = 'assets/profile-readme.md';
+                const prevProf = fs.existsSync(profPath) ? fs.readFileSync(profPath, 'utf8') : '';
+                if (profMd && profMd !== prevProf) {
+                  fs.writeFileSync(profPath, profMd, 'utf8');
+                  console.log(`Updated ${profPath}.`);
+                }
+              }
+            } catch (err) {
+              console.warn('Profile README fetch warning:', err.message);
+            }
+
+            if (prevComparable === nextComparable) {
+              console.log('Full catalog snapshot unchanged.');
+              return;
+            }
+
+            fs.writeFileSync(catalogPath, JSON.stringify({
               username: USER,
               updatedAt: new Date().toISOString(),
-              pinned
-            };
-            fs.writeFileSync(outPath, JSON.stringify(payload, null, 2) + '\n', 'utf8');
-            console.log(`Updated ${outPath} with ${pinned.length} pinned repos:`, names.join(', '));
+              pinnedOrder: pinnedNames,
+              repos: catalogRepos
+            }, null, 2) + '\n', 'utf8');
+            console.log(`Updated ${catalogPath} with ${catalogRepos.length} repositories.`);
           }
 
           main().catch((err) => {
@@ -103,14 +175,14 @@ jobs:
           });
           EOF
 
-      - name: Commit & push if pinned.json changed
+      - name: Commit & push if catalog snapshots changed
         run: |
-          if git diff --quiet assets/pinned.json; then
+          if git diff --quiet assets/pinned.json assets/catalog.json assets/profile-readme.md; then
             echo "No changes to commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/pinned.json
-          git commit -m "chore: sync pinned repositories snapshot"
+          git add assets/pinned.json assets/catalog.json assets/profile-readme.md
+          git commit -m "chore: sync repository catalog snapshot"
           git push

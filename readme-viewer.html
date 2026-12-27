@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en" data-color-mode="dark" data-dark-theme="dark">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>Repository README</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/styles/github-dark.min.css" />
+    <style>
+        :root {
+            --bg-canvas: #0d1117;
+            --bg-subtle: #161b22;
+            --bg-muted: #21262d;
+            --border-default: #30363d;
+            --border-muted: #21262d;
+            --fg-default: #e6edf3;
+            --fg-muted: #8b949e;
+            --fg-subtle: #6e7681;
+            --fg-accent: #58a6ff;
+            --accent-emphasis: #1f6feb;
+            --note-fg: #58a6ff;
+            --tip-fg: #3fb950;
+            --important-fg: #a371f7;
+            --warning-fg: #d29922;
+            --caution-fg: #f85149;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-canvas);
+            color: var(--fg-default);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+            font-size: 16px;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Custom subtle dark scrollbar matching GitHub / Obsidian aesthetic */
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #090c10;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #28303b;
+            border-radius: 5px;
+            border: 2px solid #090c10;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3b4656;
+        }
+
+        .readme-shell {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: clamp(20px, 3.4vw, 38px) clamp(18px, 4vw, 44px) 56px;
+        }
+
+        .readme-file-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 16px;
+            margin-bottom: 24px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-default);
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--fg-default);
+        }
+
+        .readme-file-banner-left {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .readme-file-banner svg {
+            color: var(--fg-muted);
+            flex-shrink: 0;
+        }
+
+        .readme-file-meta {
+            font-size: 12px;
+            font-weight: 400;
+            color: var(--fg-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* --- Authentic GitHub Dark Primer .markdown-body --- */
+        .markdown-body {
+            color: var(--fg-default);
+            font-size: 16px;
+            line-height: 1.5;
+            word-wrap: break-word;
+        }
+
+        .markdown-body::before {
+            display: table;
+            content: "";
+        }
+
+        .markdown-body::after {
+            display: table;
+            clear: both;
+            content: "";
+        }
+
+        .markdown-body > *:first-child {
+            margin-top: 0 !important;
+        }
+
+        .markdown-body > *:last-child {
+            margin-bottom: 0 !important;
+        }
+
+        .markdown-body a {
+            color: var(--fg-accent);
+            text-decoration: none;
+        }
+
+        .markdown-body a:hover {
+            text-decoration: underline;
+        }
+
+        .markdown-body [align="center"] {
+            text-align: center;
+        }
+
+        .markdown-body [align="right"] {
+            text-align: right;
+        }
+
+        .markdown-body [align="left"] {
+            text-align: left;
+        }
+
+        .markdown-body p,
+        .markdown-body blockquote,
+        .markdown-body ul,
+        .markdown-body ol,
+        .markdown-body dl,
+        .markdown-body table,
+        .markdown-body pre,
+        .markdown-body details {
+            margin-top: 0;
+            margin-bottom: 16px;
+        }
+
+        .markdown-body h1,
+        .markdown-body h2,
+        .markdown-body h3,
+        .markdown-body h4,
+        .markdown-body h5,
+        .markdown-body h6 {
+            position: relative;
+            margin-top: 24px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            line-height: 1.25;
+            color: var(--fg-default);
+            scroll-margin-top: 20px;
+        }
+
+        .markdown-body h1 {
+            padding-bottom: 0.3em;
+            font-size: 2em;
+            border-bottom: 1px solid var(--border-muted);
+        }
+
+        .markdown-body h2 {
+            padding-bottom: 0.3em;
+            font-size: 1.5em;
+            border-bottom: 1px solid var(--border-muted);
+        }
+
+        .markdown-body h3 {
+            font-size: 1.25em;
+        }
+
+        .markdown-body h4 {
+            font-size: 1em;
+        }
+
+        .markdown-body h5 {
+            font-size: 0.875em;
+        }
+
+        .markdown-body h6 {
+            font-size: 0.85em;
+            color: var(--fg-muted);
+        }
+
+        .markdown-body td > h1:first-child,
+        .markdown-body td > h2:first-child,
+        .markdown-body div[align="center"] > h1 {
+            margin-top: 8px;
+        }
+
+        .markdown-body .heading-anchor,
+        .markdown-body .anchor {
+            float: left;
+            padding-right: 4px;
+            margin-left: -22px;
+            line-height: 1;
+            color: var(--fg-muted);
+            opacity: 0;
+            transition: opacity 0.15s ease, color 0.15s ease;
+            text-decoration: none !important;
+        }
+
+        .markdown-body h1[align="center"] .heading-anchor,
+        .markdown-body h2[align="center"] .heading-anchor,
+        .markdown-body [align="center"] h1 .heading-anchor,
+        .markdown-body [align="center"] h2 .heading-anchor {
+            float: none;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+
+        .markdown-body h1:hover .heading-anchor,
+        .markdown-body h2:hover .heading-anchor,
+        .markdown-body h3:hover .heading-anchor,
+        .markdown-body h4:hover .heading-anchor,
+        .markdown-body h5:hover .heading-anchor,
+        .markdown-body h6:hover .heading-anchor,
+        .markdown-body .markdown-heading:hover .anchor {
+            opacity: 1;
+        }
+
+        .markdown-body .heading-anchor:hover,
+        .markdown-body .anchor:hover {
+            color: var(--fg-accent);
+        }
+
+        /* GitHub API HTML heading wrapper compatibility */
+        .markdown-body .markdown-heading {
+            position: relative;
+        }
+
+        .markdown-body hr {
+            height: 0.25em;
+            padding: 0;
+            margin: 24px 0;
+            background-color: var(--border-default);
+            border: 0;
+            border-radius: 2px;
+        }
+
+        .markdown-body blockquote {
+            padding: 0 1em;
+            color: var(--fg-muted);
+            border-left: 0.25em solid var(--border-default);
+        }
+
+        .markdown-body blockquote > :first-child {
+            margin-top: 0;
+        }
+
+        .markdown-body blockquote > :last-child {
+            margin-bottom: 0;
+        }
+
+        /* GitHub GFM Alerts ([!NOTE], [!TIP], [!IMPORTANT], [!WARNING], [!CAUTION]) */
+        .markdown-body .markdown-alert {
+            padding: 0.5rem 1rem;
+            margin-bottom: 16px;
+            color: inherit;
+            border-left: 0.25em solid var(--border-default);
+            background: rgba(255, 255, 255, 0.015);
+            border-radius: 0 6px 6px 0;
+        }
+
+        .markdown-body .markdown-alert > :first-child {
+            margin-top: 0;
+        }
+
+        .markdown-body .markdown-alert > :last-child {
+            margin-bottom: 0;
+        }
+
+        .markdown-body .markdown-alert-title {
+            display: flex;
+            font-weight: 600;
+            align-items: center;
+            line-height: 1;
+            margin-bottom: 8px;
+            gap: 8px;
+        }
+
+        .markdown-body .markdown-alert-note { border-left-color: var(--note-fg); }
+        .markdown-body .markdown-alert-note .markdown-alert-title { color: var(--note-fg); }
+
+        .markdown-body .markdown-alert-tip { border-left-color: var(--tip-fg); }
+        .markdown-body .markdown-alert-tip .markdown-alert-title { color: var(--tip-fg); }
+
+        .markdown-body .markdown-alert-important { border-left-color: var(--important-fg); }
+        .markdown-body .markdown-alert-important .markdown-alert-title { color: var(--important-fg); }
+
+        .markdown-body .markdown-alert-warning { border-left-color: var(--warning-fg); }
+        .markdown-body .markdown-alert-warning .markdown-alert-title { color: var(--warning-fg); }
+
+        .markdown-body .markdown-alert-caution { border-left-color: var(--caution-fg); }
+        .markdown-body .markdown-alert-caution .markdown-alert-title { color: var(--caution-fg); }
+
+        .markdown-body ul,
+        .markdown-body ol {
+            padding-left: 2em;
+        }
+
+        .markdown-body ul ul,
+        .markdown-body ul ol,
+        .markdown-body ol ol,
+        .markdown-body ol ul {
+            margin-top: 0;
+            margin-bottom: 0;
+        }
+
+        .markdown-body li + li {
+            margin-top: 0.25em;
+        }
+
+        .markdown-body li > p {
+            margin-top: 16px;
+        }
+
+        .markdown-body .task-list-item {
+            list-style-type: none;
+        }
+
+        .markdown-body .task-list-item input[type="checkbox"] {
+            margin: 0 0.4em 0.25em -1.4em;
+            vertical-align: middle;
+            accent-color: var(--fg-accent);
+        }
+
+        /* Tables (both Markdown GFM tables and HTML hero layout tables) */
+        .markdown-body table {
+            border-spacing: 0;
+            border-collapse: collapse;
+            display: block;
+            width: max-content;
+            max-width: 100%;
+            overflow: auto;
+        }
+
+        .markdown-body table th {
+            font-weight: 600;
+            background-color: var(--bg-subtle);
+        }
+
+        .markdown-body table th,
+        .markdown-body table td {
+            padding: 6px 13px;
+            border: 1px solid var(--border-default);
+        }
+
+        .markdown-body table td > :first-child {
+            margin-top: 0;
+        }
+
+        .markdown-body table td > :last-child {
+            margin-bottom: 0;
+        }
+
+        .markdown-body table td[valign="middle"],
+        .markdown-body table th[valign="middle"] {
+            vertical-align: middle;
+        }
+
+        .markdown-body table td[valign="top"],
+        .markdown-body table th[valign="top"] {
+            vertical-align: top;
+        }
+
+        .markdown-body table tr {
+            background-color: var(--bg-canvas);
+            border-top: 1px solid var(--border-muted);
+        }
+
+        .markdown-body table tr:nth-child(2n) {
+            background-color: var(--bg-subtle);
+        }
+
+        /* Images, Pictures, Badges */
+        .markdown-body img {
+            max-width: 100%;
+            box-sizing: content-box;
+            background-color: transparent;
+            border-radius: 4px;
+        }
+
+        .markdown-body img[width] {
+            height: auto;
+        }
+
+        .markdown-body img[align="right"] {
+            padding-left: 20px;
+            float: right;
+        }
+
+        .markdown-body img[align="left"] {
+            padding-right: 20px;
+            float: left;
+        }
+
+        .markdown-body img[align="top"] {
+            vertical-align: text-top;
+        }
+
+        .markdown-body a > img {
+            vertical-align: middle;
+        }
+
+        .markdown-body img.is-zoomable {
+            cursor: zoom-in;
+            transition: filter 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        .markdown-body img.is-zoomable:hover {
+            filter: brightness(1.05);
+            box-shadow: 0 0 0 1px rgba(88, 166, 255, 0.38);
+        }
+
+        /* Code, Pre & Keycaps */
+        .markdown-body code,
+        .markdown-body tt {
+            padding: 0.2em 0.4em;
+            margin: 0;
+            font-size: 85%;
+            white-space: break-spaces;
+            background-color: rgba(110, 118, 129, 0.4);
+            border-radius: 6px;
+            font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+        }
+
+        .markdown-body kbd {
+            display: inline-block;
+            padding: 3px 6px;
+            font: 11px ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+            line-height: 10px;
+            color: var(--fg-default);
+            vertical-align: middle;
+            background-color: var(--bg-subtle);
+            border: solid 1px rgba(110, 118, 129, 0.45);
+            border-bottom-color: rgba(110, 118, 129, 0.65);
+            border-radius: 6px;
+            box-shadow: inset 0 -1px 0 rgba(110, 118, 129, 0.65);
+        }
+
+        .markdown-body .code-block-wrap {
+            position: relative;
+            margin-top: 0;
+            margin-bottom: 16px;
+        }
+
+        .markdown-body .code-block-wrap pre {
+            margin-bottom: 0;
+        }
+
+        .markdown-body pre {
+            padding: 16px;
+            overflow: auto;
+            font-size: 85%;
+            line-height: 1.45;
+            color: var(--fg-default);
+            background-color: var(--bg-subtle);
+            border: 1px solid var(--border-muted);
+            border-radius: 6px;
+            font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+        }
+
+        .markdown-body pre code,
+        .markdown-body pre tt {
+            display: inline;
+            max-width: auto;
+            padding: 0;
+            margin: 0;
+            overflow: visible;
+            line-height: inherit;
+            word-wrap: normal;
+            background-color: transparent !important;
+            border: 0;
+            font-size: 100%;
+            white-space: pre;
+        }
+
+        .code-copy-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            padding: 0;
+            border-radius: 6px;
+            border: 1px solid var(--border-default);
+            background: #21262d;
+            color: var(--fg-muted);
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.15s ease, color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .code-block-wrap:hover .code-copy-btn,
+        .code-copy-btn:focus-visible,
+        .code-copy-btn.is-copied {
+            opacity: 1;
+        }
+
+        .code-copy-btn:hover {
+            background: #30363d;
+            color: var(--fg-default);
+            border-color: #8b949e;
+        }
+
+        .code-copy-btn.is-copied {
+            color: #3fb950;
+            border-color: rgba(63, 185, 80, 0.5);
+        }
+
+        .markdown-body details summary {
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        /* Loading Skeleton */
+        .skeleton-wrap {
+            display: none;
+            flex-direction: column;
+            gap: 14px;
+            padding-top: 8px;
+        }
+
+        .skeleton-wrap.is-active {
+            display: flex;
+        }
+
+        .skel-bar {
+            height: 14px;
+            border-radius: 6px;
+            background: linear-gradient(90deg, #161b22 25%, #21262d 50%, #161b22 75%);
+            background-size: 200% 100%;
+            animation: skelPulse 1.35s ease-in-out infinite;
+        }
+
+        .skel-bar.h1 { height: 34px; width: 42%; margin-bottom: 8px; }
+        .skel-bar.badges { height: 22px; width: 58%; margin-bottom: 10px; }
+        .skel-bar.w90 { width: 92%; }
+        .skel-bar.w80 { width: 81%; }
+        .skel-bar.w65 { width: 66%; }
+        .skel-bar.hero { height: 210px; width: 100%; border-radius: 8px; margin: 10px 0; }
+
+        @keyframes skelPulse {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* Fallback card if a repo has no README */
+        .empty-readme-card {
+            padding: 28px;
+            border: 1px solid var(--border-default);
+            border-radius: 10px;
+            background: var(--bg-subtle);
+            text-align: center;
+        }
+
+        .empty-readme-card h2 {
+            margin: 0 0 10px;
+            font-size: 20px;
+        }
+
+        .empty-readme-card p {
+            margin: 0 0 18px;
+            color: var(--fg-muted);
+        }
+
+        .empty-readme-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            border-radius: 6px;
+            background: #21262d;
+            border: 1px solid var(--border-default);
+            color: var(--fg-default);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .empty-readme-btn:hover {
+            background: #30363d;
+        }
+
+        /* Fullscreen Screenshot Lightbox inside iframe */
+        .img-lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: rgba(5, 7, 10, 0.9);
+            backdrop-filter: blur(8px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.18s ease;
+            cursor: zoom-out;
+        }
+
+        .img-lightbox.is-open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .img-lightbox img {
+            max-width: 96%;
+            max-height: 92vh;
+            object-fit: contain;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.85);
+        }
+    </style>
+</head>
+<body>
+    <main class="readme-shell">
+        <div class="readme-file-banner" id="fileBanner">
+            <div class="readme-file-banner-left">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <path d="M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.743 3.743 0 0 1 11.006 1h4.245a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-4.507a2.25 2.25 0 0 0-1.591.659l-.622.621a.75.75 0 0 1-1.06 0l-.622-.621A2.25 2.25 0 0 0 5.258 13H.75a.75.75 0 0 1-.75-.75Zm7.251 10.324.004-5.073-.002-2.253A2.25 2.25 0 0 0 5.003 2.5H1.5v9h3.757a3.75 3.75 0 0 1 1.994.574ZM8.755 4.75l-.004 7.322a3.752 3.752 0 0 1 1.992-.572H14.5v-9h-3.495a2.25 2.25 0 0 0-2.25 2.25Z"/>
+                </svg>
+                <span id="bannerFileName">README.md</span>
+            </div>
+            <span class="readme-file-meta" id="bannerMeta"></span>
+        </div>
+
+        <div class="skeleton-wrap" id="skeleton">
+            <div class="skel-bar h1"></div>
+            <div class="skel-bar badges"></div>
+            <div class="skel-bar w90"></div>
+            <div class="skel-bar w80"></div>
+            <div class="skel-bar hero"></div>
+            <div class="skel-bar w90"></div>
+            <div class="skel-bar w65"></div>
+        </div>
+
+        <article class="markdown-body" id="readmeContent"></article>
+    </main>
+
+    <div class="img-lightbox" id="imgLightbox" aria-hidden="true">
+        <img id="imgLightboxTarget" src="" alt="" />
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/highlight.min.js"></script>
+    <script>
+        (function initReadmeRenderer() {
+            const contentEl = document.getElementById('readmeContent');
+            const skeletonEl = document.getElementById('skeleton');
+            const bannerFileEl = document.getElementById('bannerFileName');
+            const bannerMetaEl = document.getElementById('bannerMeta');
+            const lightboxEl = document.getElementById('imgLightbox');
+            const lightboxImg = document.getElementById('imgLightboxTarget');
+
+            const memoryCache = new Map();
+            const SESSION_CACHE_PREFIX = 'bk_readme_html_v3:';
+            let activeRequestToken = 0;
+
+            const LINK_OCTICON = `<svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"/></svg>`;
+            const COPY_OCTICON = `<svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"/><path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"/></svg>`;
+            const CHECK_OCTICON = `<svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg>`;
+
+            const ALERT_SPECS = {
+                NOTE: {
+                    cls: 'markdown-alert-note',
+                    label: 'Note',
+                    icon: `<svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"/></svg>`
+                },
+                TIP: {
+                    cls: 'markdown-alert-tip',
+                    label: 'Tip',
+                    icon: `<svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><path d="M8 1.5c-2.363 0-4 1.69-4 3.75 0 .984.424 1.625.984 2.304l.214.253c.223.264.47.556.673.848.284.411.537.896.621 1.49a.75.75 0 0 1-1.484.211c-.04-.282-.163-.547-.37-.847a8.456 8.456 0 0 0-.542-.68c-.084-.1-.173-.205-.268-.32C3.201 7.75 2.5 6.766 2.5 5.25 2.5 2.31 4.863 0 8 0s5.5 2.31 5.5 5.25c0 1.516-.701 2.5-1.328 3.259-.095.115-.184.22-.268.319-.207.245-.383.453-.541.681-.208.3-.33.565-.37.847a.751.751 0 0 1-1.485-.212c.084-.593.337-1.078.621-1.489.203-.292.45-.584.673-.848.075-.088.147-.173.213-.253.561-.679.985-1.32.985-2.304 0-2.06-1.637-3.75-4-3.75ZM5.75 12h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1 0-1.5ZM6 15.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5h-2.5a.75.75 0 0 1-.75-.75Z"/></svg>`
+                },
+                IMPORTANT: {
+                    cls: 'markdown-alert-important',
+                    label: 'Important',
+                    icon: `<svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"/></svg>`
+                },
+                WARNING: {
+                    cls: 'markdown-alert-warning',
+                    label: 'Warning',
+                    icon: `<svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><path d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"/></svg>`
+                },
+                CAUTION: {
+                    cls: 'markdown-alert-caution',
+                    label: 'Caution',
+                    icon: `<svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><path d="M4.47.22A.749.749 0 0 1 5 0h6c.199 0 .389.079.53.22l4.25 4.25c.141.14.22.331.22.53v6a.749.749 0 0 1-.22.53l-4.25 4.25A.749.749 0 0 1 11 16H5a.749.749 0 0 1-.53-.22L.22 11.53A.749.749 0 0 1 0 11V5c0-.199.079-.389.22-.53Zm.84 1.28L1.5 5.31v5.38l3.81 3.81h5.38l3.81-3.81V5.31L10.69 1.5ZM8 4a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 8 4Zm0 8a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"/></svg>`
+                }
+            };
+
+            if (window.marked) {
+                window.marked.setOptions({
+                    gfm: true,
+                    breaks: false
+                });
+            }
+
+            function githubSlug(rawText, slugCounts) {
+                const base = (rawText || '')
+                    .toLowerCase()
+                    .trim()
+                    .replace(/[^\w\- ]+/g, '')
+                    .replace(/ /g, '-');
+                const key = base || 'section';
+                const count = slugCounts.get(key) || 0;
+                slugCounts.set(key, count + 1);
+                return count === 0 ? key : `${key}-${count}`;
+            }
+
+            function resolveRelativePath(relPath, baseDir) {
+                let clean = relPath.trim().replace(/^\.\//, '');
+                if (clean.startsWith('/')) {
+                    return clean.replace(/^\/+/, '');
+                }
+                const parts = (baseDir ? `${baseDir}/${clean}` : clean).split('/');
+                const stack = [];
+                for (const part of parts) {
+                    if (!part || part === '.') continue;
+                    if (part === '..') stack.pop();
+                    else stack.push(part);
+                }
+                return stack.join('/');
+            }
+
+            function isExternalOrSpecialUrl(url) {
+                return /^(https?:|mailto:|tel:|data:|blob:|javascript:|#)/i.test(url.trim());
+            }
+
+            function rewriteMediaUrl(rawUrl, ctx) {
+                if (!rawUrl) return rawUrl;
+                const trimmed = rawUrl.trim();
+
+                // Rewrite github.com/{owner}/{repo}/blob/{branch}/{path} image links to raw CDN
+                const ghBlobMatch = trimmed.match(/^https?:\/\/github\.com\/([^/]+)\/([^/]+)\/(?:blob|raw)\/([^/]+)\/(.+)$/i);
+                if (ghBlobMatch) {
+                    return `https://raw.githubusercontent.com/${ghBlobMatch[1]}/${ghBlobMatch[2]}/${ghBlobMatch[3]}/${ghBlobMatch[4]}`;
+                }
+
+                if (isExternalOrSpecialUrl(trimmed)) return trimmed;
+
+                const qIdx = trimmed.search(/[?#]/);
+                const pathPart = qIdx >= 0 ? trimmed.slice(0, qIdx) : trimmed;
+                const suffix = qIdx >= 0 ? trimmed.slice(qIdx) : '';
+                const resolved = resolveRelativePath(pathPart, ctx.readmeDir);
+                return `https://raw.githubusercontent.com/${ctx.owner}/${ctx.repo}/${encodeURIComponent(ctx.branch)}/${resolved}${suffix}`;
+            }
+
+            function rewriteSrcset(rawSrcset, ctx) {
+                if (!rawSrcset) return rawSrcset;
+                return rawSrcset
+                    .split(',')
+                    .map((entry) => {
+                        const trimmed = entry.trim();
+                        if (!trimmed) return '';
+                        const tokens = trimmed.split(/\s+/);
+                        tokens[0] = rewriteMediaUrl(tokens[0], ctx);
+                        return tokens.join(' ');
+                    })
+                    .filter(Boolean)
+                    .join(', ');
+            }
+
+            function sanitizeHtml(dirtyHtml) {
+                if (!window.DOMPurify) return dirtyHtml;
+                return window.DOMPurify.sanitize(dirtyHtml, {
+                    ADD_TAGS: ['picture', 'source', 'details', 'summary', 'kbd', 'ins', 'del', 'sup', 'sub'],
+                    ADD_ATTR: ['align', 'valign', 'width', 'height', 'media', 'srcset', 'target', 'rel', 'dir', 'open', 'colspan', 'rowspan']
+                });
+            }
+
+            // Minimal offline fallback parser if CDN marked.js is unreachable
+            function fallbackMarkdownParse(md) {
+                const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                let html = esc(md);
+                html = html.replace(/```(\w*)\n([\s\S]*?)```/g, (_, lang, code) => `<pre><code class="language-${lang}">${code}</code></pre>`);
+                html = html.replace(/^### (.*)$/gm, '<h3>$1</h3>');
+                html = html.replace(/^## (.*)$/gm, '<h2>$1</h2>');
+                html = html.replace(/^# (.*)$/gm, '<h1>$1</h1>');
+                html = html.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, '<img alt="$1" src="$2" />');
+                html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
+                html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
+                html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+                html = html.replace(/\n\n+/g, '</p><p>');
+                return `<p>${html}</p>`;
+            }
+
+            function enhanceRenderedDom(rootEl, ctx) {
+                // 1. Transform GFM Alerts (> [!NOTE], > [!TIP], etc.)
+                rootEl.querySelectorAll('blockquote').forEach((bq) => {
+                    const firstP = bq.firstElementChild;
+                    if (!firstP || firstP.tagName !== 'P') return;
+                    const html = firstP.innerHTML.trim();
+                    const m = html.match(/^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\](?:<br\s*\/?>|\n|\s|$)([\s\S]*)/i);
+                    if (!m) return;
+                    const type = m[1].toUpperCase();
+                    const spec = ALERT_SPECS[type];
+                    if (!spec) return;
+
+                    const alertDiv = document.createElement('div');
+                    alertDiv.className = `markdown-alert ${spec.cls}`;
+
+                    const titleP = document.createElement('p');
+                    titleP.className = 'markdown-alert-title';
+                    titleP.innerHTML = `${spec.icon}<span>${spec.label}</span>`;
+                    alertDiv.appendChild(titleP);
+
+                    const remainder = (m[2] || '').trim();
+                    if (remainder) {
+                        firstP.innerHTML = remainder;
+                    } else {
+                        firstP.remove();
+                    }
+                    while (bq.firstChild) {
+                        alertDiv.appendChild(bq.firstChild);
+                    }
+                    bq.replaceWith(alertDiv);
+                });
+
+                // 2. Rewrite relative images, <picture><source srcset>, and mark standalone screenshots zoomable
+                rootEl.querySelectorAll('source[srcset]').forEach((srcEl) => {
+                    srcEl.setAttribute('srcset', rewriteSrcset(srcEl.getAttribute('srcset'), ctx));
+                });
+
+                rootEl.querySelectorAll('img').forEach((img, idx) => {
+                    const src = img.getAttribute('src');
+                    if (src) img.setAttribute('src', rewriteMediaUrl(src, ctx));
+                    const srcset = img.getAttribute('srcset');
+                    if (srcset) img.setAttribute('srcset', rewriteSrcset(srcset, ctx));
+                    if (idx > 2 && !img.hasAttribute('loading')) {
+                        img.setAttribute('loading', 'lazy');
+                    }
+
+                    const parentAnchor = img.closest('a');
+                    // If GitHub HTML API wrapped a relative image in <a href="relative.png">, unwrap or make zoomable
+                    if (!parentAnchor) {
+                        const w = parseInt(img.getAttribute('width') || '999', 10);
+                        const h = parseInt(img.getAttribute('height') || '999', 10);
+                        if (w >= 140 && h >= 90 && !/shields\.io|badge/i.test(img.src)) {
+                            img.classList.add('is-zoomable');
+                        }
+                    }
+                });
+
+                // 3. Heading slugs + GitHub permalink anchor icons
+                const slugCounts = new Map();
+                rootEl.querySelectorAll('h1, h2, h3, h4, h5, h6').forEach((heading) => {
+                    if (heading.closest('.markdown-heading')) return; // Already processed by GitHub HTML API
+                    const slug = heading.id || githubSlug(heading.textContent || '', slugCounts);
+                    heading.id = slug;
+
+                    const anchor = document.createElement('a');
+                    anchor.className = 'heading-anchor';
+                    anchor.id = `user-content-${slug}`;
+                    anchor.href = `#${slug}`;
+                    anchor.setAttribute('aria-hidden', 'true');
+                    anchor.tabIndex = -1;
+                    anchor.innerHTML = LINK_OCTICON;
+                    heading.insertBefore(anchor, heading.firstChild);
+                });
+
+                // 4. Rewrite relative links and configure target="_blank" for external links
+                rootEl.querySelectorAll('a[href]').forEach((a) => {
+                    const rawHref = a.getAttribute('href') || '';
+                    const trimmed = rawHref.trim();
+                    if (!trimmed) return;
+
+                    if (trimmed.startsWith('#')) {
+                        return; // Handled by delegated in-iframe smooth scroll listener
+                    }
+
+                    // If GitHub HTML endpoint wrapped an image in a relative link to that image file, let click zoom it instead
+                    if (!isExternalOrSpecialUrl(trimmed) && /\.(png|jpe?g|gif|webp|svg)$/i.test(trimmed) && a.children.length === 1 && a.firstElementChild.tagName === 'IMG') {
+                        const childImg = a.firstElementChild;
+                        childImg.classList.add('is-zoomable');
+                        a.replaceWith(childImg);
+                        return;
+                    }
+
+                    if (!isExternalOrSpecialUrl(trimmed)) {
+                        const qIdx = trimmed.search(/[?#]/);
+                        const pathPart = qIdx >= 0 ? trimmed.slice(0, qIdx) : trimmed;
+                        const suffix = qIdx >= 0 ? trimmed.slice(qIdx) : '';
+                        const resolved = resolveRelativePath(pathPart, ctx.readmeDir);
+                        a.setAttribute('href', `https://github.com/${ctx.owner}/${ctx.repo}/blob/${encodeURIComponent(ctx.branch)}/${resolved}${suffix}`);
+                    }
+
+                    a.setAttribute('target', '_blank');
+                    a.setAttribute('rel', 'noopener noreferrer');
+                });
+
+                // 5. Task-list item styling
+                rootEl.querySelectorAll('li > input[type="checkbox"]').forEach((cb) => {
+                    if (cb.parentElement) cb.parentElement.classList.add('task-list-item');
+                });
+
+                // 6. Syntax highlighting & GitHub copy-code button
+                rootEl.querySelectorAll('pre').forEach((pre) => {
+                    const codeEl = pre.querySelector('code');
+                    if (codeEl && window.hljs) {
+                        try { window.hljs.highlightElement(codeEl); } catch {}
+                    }
+
+                    if (pre.parentElement && pre.parentElement.classList.contains('code-block-wrap')) return;
+                    const wrap = document.createElement('div');
+                    wrap.className = 'code-block-wrap';
+                    pre.parentNode.insertBefore(wrap, pre);
+                    wrap.appendChild(pre);
+
+                    const copyBtn = document.createElement('button');
+                    copyBtn.type = 'button';
+                    copyBtn.className = 'code-copy-btn';
+                    copyBtn.title = 'Copy code';
+                    copyBtn.setAttribute('aria-label', 'Copy code to clipboard');
+                    copyBtn.innerHTML = COPY_OCTICON;
+                    wrap.appendChild(copyBtn);
+                });
+            }
+
+            async function fetchWithTimeout(url, timeoutMs = 6000, options = {}) {
+                const ctrl = new AbortController();
+                const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+                try {
+                    return await fetch(url, { ...options, signal: ctrl.signal });
+                } finally {
+                    clearTimeout(timer);
+                }
+            }
+
+            async function fetchRepoReadmeSource(ctx) {
+                const isLocalHost = /^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname || '');
+                const isProfileRepo = ctx.owner.toLowerCase() === 'blainekyle' && ctx.repo.toLowerCase() === 'blainekyle';
+
+                if (isProfileRepo && isLocalHost) {
+                    try {
+                        const localRes = await fetchWithTimeout('assets/profile-readme.md', 2500, { cache: 'no-cache' });
+                        if (localRes.ok) {
+                            const markdown = await localRes.text();
+                            return { mode: 'markdown', content: markdown, fileName: 'README.md', branch: 'main', readmeDir: '' };
+                        }
+                    } catch {}
+                }
+
+                const candidates = ['README.md', 'readme.md', 'Readme.md'];
+                const branches = ctx.branch && ctx.branch !== 'main'
+                    ? [ctx.branch, 'main', 'master']
+                    : ['main', 'master'];
+
+                // Tier 1: Direct raw.githubusercontent.com Fastly CDN (0 API rate-limit usage)
+                for (const branch of branches) {
+                    for (const fileName of candidates) {
+                        try {
+                            const url = `https://raw.githubusercontent.com/${ctx.owner}/${ctx.repo}/${encodeURIComponent(branch)}/${fileName}`;
+                            const res = await fetchWithTimeout(url, 5500);
+                            if (res.ok) {
+                                const markdown = await res.text();
+                                return { mode: 'markdown', content: markdown, fileName, branch, readmeDir: '' };
+                            }
+                        } catch {}
+                    }
+                }
+
+                if (isProfileRepo) {
+                    try {
+                        const fallbackRes = await fetchWithTimeout('assets/profile-readme.md', 2500, { cache: 'no-cache' });
+                        if (fallbackRes.ok) {
+                            const markdown = await fallbackRes.text();
+                            return { mode: 'markdown', content: markdown, fileName: 'README.md', branch: 'main', readmeDir: '' };
+                        }
+                    } catch {}
+                }
+
+                // Tier 2: Official GitHub REST README HTML endpoint fallback
+                try {
+                    const res = await fetchWithTimeout(`https://api.github.com/repos/${ctx.owner}/${ctx.repo}/readme`, 6000, {
+                        headers: { 'Accept': 'application/vnd.github.html' }
+                    });
+                    if (res.ok) {
+                        const html = await res.text();
+                        return { mode: 'github-html', content: html, fileName: 'README.md', branch: ctx.branch || 'main', readmeDir: '' };
+                    }
+                } catch {}
+
+                return null;
+            }
+
+            function renderEmptyState(ctx) {
+                const repoUrl = ctx.repoUrl || `https://github.com/${ctx.owner}/${ctx.repo}`;
+                const desc = ctx.description || 'No README.md was found in the default branch of this repository.';
+                contentEl.innerHTML = `
+                    <div class="empty-readme-card">
+                        <h2>${ctx.owner} / ${ctx.repo}</h2>
+                        <p>${desc.replace(/</g, '&lt;')}</p>
+                        <a class="empty-readme-btn" href="${repoUrl}" target="_blank" rel="noopener noreferrer">
+                            Open Repository on GitHub ↗
+                        </a>
+                    </div>
+                `;
+            }
+
+            async function loadRepositoryReadme(payload) {
+                if (!payload || !payload.repo) return;
+                const token = ++activeRequestToken;
+
+                const ctx = {
+                    owner: payload.owner || 'blainekyle',
+                    repo: payload.repo,
+                    branch: payload.defaultBranch || 'main',
+                    description: payload.description || '',
+                    language: payload.language || '',
+                    repoUrl: payload.repoUrl || `https://github.com/${payload.owner || 'blainekyle'}/${payload.repo}`,
+                    readmeDir: ''
+                };
+
+                const cacheKey = `${ctx.owner}/${ctx.repo}@${ctx.branch}`;
+                bannerFileEl.textContent = 'README.md';
+                bannerMetaEl.textContent = ctx.branch && ctx.branch !== 'main' ? ctx.branch : '';
+                window.scrollTo({ top: 0, behavior: 'instant' });
+                closeLightbox();
+
+                // Instant render from memory or sessionStorage cache
+                let cachedEntry = memoryCache.get(cacheKey);
+                if (!cachedEntry) {
+                    try {
+                        const rawSession = sessionStorage.getItem(SESSION_CACHE_PREFIX + cacheKey);
+                        if (rawSession) cachedEntry = JSON.parse(rawSession);
+                    } catch {}
+                }
+
+                if (cachedEntry && cachedEntry.html) {
+                    skeletonEl.classList.remove('is-active');
+                    bannerFileEl.textContent = cachedEntry.fileName || 'README.md';
+                    ctx.branch = cachedEntry.branch || ctx.branch;
+                    contentEl.innerHTML = cachedEntry.html;
+                    enhanceRenderedDom(contentEl, ctx);
+                    return;
+                }
+
+                contentEl.innerHTML = '';
+                skeletonEl.classList.add('is-active');
+
+                const result = await fetchRepoReadmeSource(ctx);
+                if (token !== activeRequestToken) return;
+
+                skeletonEl.classList.remove('is-active');
+
+                if (!result) {
+                    renderEmptyState(ctx);
+                    return;
+                }
+
+                ctx.branch = result.branch || ctx.branch;
+                ctx.readmeDir = result.readmeDir || '';
+                bannerFileEl.textContent = result.fileName || 'README.md';
+
+                let cleanHtml = '';
+                if (result.mode === 'github-html') {
+                    cleanHtml = sanitizeHtml(result.content);
+                } else {
+                    const rawHtml = window.marked ? window.marked.parse(result.content) : fallbackMarkdownParse(result.content);
+                    cleanHtml = sanitizeHtml(rawHtml);
+                }
+
+                const entry = { html: cleanHtml, fileName: result.fileName, branch: ctx.branch };
+                memoryCache.set(cacheKey, entry);
+                try {
+                    sessionStorage.setItem(SESSION_CACHE_PREFIX + cacheKey, JSON.stringify(entry));
+                } catch {}
+
+                contentEl.innerHTML = cleanHtml;
+                enhanceRenderedDom(contentEl, ctx);
+            }
+
+            function openLightbox(src, alt) {
+                lightboxImg.src = src;
+                lightboxImg.alt = alt || '';
+                lightboxEl.classList.add('is-open');
+                lightboxEl.setAttribute('aria-hidden', 'false');
+            }
+
+            function closeLightbox() {
+                lightboxEl.classList.remove('is-open');
+                lightboxEl.setAttribute('aria-hidden', 'true');
+            }
+
+            lightboxEl.addEventListener('click', closeLightbox);
+
+            // Delegated interactions: anchor smooth scroll, code copy, and screenshot zoom
+            contentEl.addEventListener('click', (e) => {
+                const copyBtn = e.target.closest('.code-copy-btn');
+                if (copyBtn) {
+                    const wrap = copyBtn.closest('.code-block-wrap');
+                    const code = wrap ? wrap.querySelector('pre') : null;
+                    if (code && navigator.clipboard) {
+                        navigator.clipboard.writeText(code.innerText).then(() => {
+                            copyBtn.classList.add('is-copied');
+                            copyBtn.innerHTML = CHECK_OCTICON;
+                            setTimeout(() => {
+                                copyBtn.classList.remove('is-copied');
+                                copyBtn.innerHTML = COPY_OCTICON;
+                            }, 1600);
+                        }).catch(() => {});
+                    }
+                    return;
+                }
+
+                const anchor = e.target.closest('a[href^="#"]');
+                if (anchor) {
+                    const rawHash = anchor.getAttribute('href').slice(1);
+                    if (rawHash) {
+                        const decoded = decodeURIComponent(rawHash);
+                        const target = document.getElementById(decoded)
+                            || document.getElementById(`user-content-${decoded}`);
+                        if (target) {
+                            e.preventDefault();
+                            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }
+                    }
+                    return;
+                }
+
+                const zoomImg = e.target.closest('img.is-zoomable');
+                if (zoomImg) {
+                    openLightbox(zoomImg.src, zoomImg.alt);
+                }
+            });
+
+            // Forward Escape key to parent window (unless closing internal screenshot lightbox first)
+            window.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    if (lightboxEl.classList.contains('is-open')) {
+                        e.preventDefault();
+                        closeLightbox();
+                        return;
+                    }
+                    if (window.parent && window.parent !== window) {
+                        window.parent.postMessage({ type: 'CLOSE_README_VIEWER' }, '*');
+                    }
+                }
+            });
+
+            // Receive repo load instructions from parent page
+            window.addEventListener('message', (e) => {
+                const data = e.data;
+                if (data && data.type === 'LOAD_REPO_README') {
+                    loadRepositoryReadme(data.payload);
+                }
+            });
+
+            // Notify parent that the iframe renderer is ready
+            if (window.parent && window.parent !== window) {
+                window.parent.postMessage({ type: 'README_VIEWER_READY' }, '*');
+            }
+
+            // Support standalone URL query testing (?owner=blainekyle&repo=LaForge&branch=main)
+            const params = new URLSearchParams(window.location.search);
+            const qRepo = params.get('repo');
+            if (qRepo) {
+                loadRepositoryReadme({
+                    owner: params.get('owner') || 'blainekyle',
+                    repo: qRepo,
+                    defaultBranch: params.get('branch') || 'main',
+                    language: params.get('lang') || ''
+                });
+            }
+        })();
+    </script>
+</body>
+</html>
